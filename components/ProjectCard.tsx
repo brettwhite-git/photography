@@ -15,7 +15,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onClick }) =>
       className="group flex-shrink-0 cursor-pointer transition-all duration-700 w-[280px] md:w-[420px]"
       onClick={() => onClick(project.id)}
     >
-      <div className="relative overflow-hidden aspect-[3/4] bg-neutral-200">
+      <div className="relative overflow-hidden aspect-[4/3] bg-neutral-200">
         <motion.img
           initial={{ scale: 1.1, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}

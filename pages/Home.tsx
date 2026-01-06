@@ -44,7 +44,7 @@ export const Home: React.FC = () => {
       <div
         ref={scrollRef}
         onScroll={checkScroll}
-        className="scroll-container flex gap-8 md:gap-12 px-12 overflow-x-auto pb-12 snap-x no-scrollbar scroll-smooth"
+        className="scroll-container flex gap-8 md:gap-12 overflow-x-auto pb-12 snap-x no-scrollbar scroll-smooth"
       >
         {PROJECTS.map((project, idx) => (
           <motion.div
@@ -52,15 +52,15 @@ export const Home: React.FC = () => {
             initial={{ opacity: 0, x: 50 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.2 + idx * 0.1, duration: 0.8 }}
-            className="snap-start"
+            className={`snap-start ${idx === 0 ? 'pl-12' : ''}`}
           >
-            <ProjectCard 
-              project={project} 
-              onClick={() => setActiveProject(project)} 
+            <ProjectCard
+              project={project}
+              onClick={() => setActiveProject(project)}
             />
           </motion.div>
         ))}
-        <div className="w-[100px] flex-shrink-0" />
+        <div className="w-[148px] flex-shrink-0" />
       </div>
 
       <div className="fixed bottom-12 left-0 w-full px-12 flex justify-between items-end pointer-events-none">

@@ -10,9 +10,9 @@
 
 /* Performance optimizations for scrolling containers */
 .scroll-container {
-  will-change: scroll-position;
   -webkit-overflow-scrolling: touch;
   transform: translateZ(0);
+  overscroll-behavior-x: contain;
 }
 
 /* Optimize paint performance for images */

@@ -22,21 +22,6 @@ export const ProjectOverlay: React.FC<ProjectOverlayProps> = ({ project, onClose
     };
   }, [project]);
 
-  // Handle horizontal scroll with mouse wheel
-  useEffect(() => {
-    const el = scrollContainerRef.current;
-    if (el) {
-      const onWheel = (e: WheelEvent) => {
-        if (e.deltaY === 0) return;
-        e.preventDefault();
-        // Use instant scroll instead of smooth to prevent sticky behavior
-        el.scrollLeft += e.deltaY * 3;
-      };
-      el.addEventListener('wheel', onWheel, { passive: false });
-      return () => el.removeEventListener('wheel', onWheel);
-    }
-  }, [project]);
-
   return (
     <AnimatePresence>
       {project && (
@@ -50,14 +35,14 @@ export const ProjectOverlay: React.FC<ProjectOverlayProps> = ({ project, onClose
           {/* Close Button */}
           <button
             onClick={onClose}
-            className="fixed top-12 right-12 z-[110] text-[11px] uppercase tracking-[0.4em] font-semibold hover:opacity-50 transition-opacity bg-white/80 backdrop-blur-md px-6 py-3 rounded-full border border-neutral-200"
+            className="fixed top-12 right-12 z-[110] text-[11px] uppercase tracking-[0.4em] font-semibold hover:opacity-50 transition-opacity"
           >
             [ close ]
           </button>
 
           <div
             ref={scrollContainerRef}
-            className="scroll-container flex h-full w-full overflow-x-auto no-scrollbar snap-x snap-mandatory items-center"
+            className="scroll-container flex h-full w-full overflow-x-auto no-scrollbar snap-x snap-mandatory items-center scroll-smooth"
           >
             {/* Title Section */}
             <motion.div
